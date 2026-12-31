@@ -10,6 +10,7 @@ export function SiteFooter({ locale }: SiteFooterProps) {
 
   return (
     <footer className="site-footer">
+      <p className="site-footer__provenance">{copy.footer.familyNote}</p>
       <p className="site-footer__copyright">{copy.footer.copyright}</p>
     </footer>
   );

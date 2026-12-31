@@ -17,20 +17,28 @@ import {
   localizePath,
   type Locale,
 } from "@/lib/i18n";
-import { absoluteSiteUrl, siteUrl } from "@/lib/site";
+import { absoluteSiteUrl, biographySourceUrl } from "@/lib/site";
 
 export function HomePage({ locale: lang }: { locale: Locale }) {
   const copy = getCopy(lang);
+  const homepageUrl = absoluteSiteUrl("/");
+  const pageUrl = absoluteSiteUrl(localizePath(lang, "/"));
+  const personId = `${homepageUrl}#abdul-majeed-dehlvi`;
+  const websiteId = `${homepageUrl}#website`;
   const personSchema = {
-    "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${siteUrl}/#abdul-majeed-dehlvi`,
+    "@id": personId,
     name: copy.siteName,
     alternateName: ["Abdul Majeed Dehlvi", "عبدالمجید دہلوی"],
-    url: absoluteSiteUrl(localizePath(lang, "/")),
+    url: homepageUrl,
     image: absoluteSiteUrl("/images/abdul-majeed-dehlvi-portrait.jpg"),
     description: copy.metadata.homeDescription,
     jobTitle: copy.role,
+    deathDate: "1994-02-17",
+    deathPlace: {
+      "@type": "City",
+      name: "Karachi",
+    },
     nationality: {
       "@type": "Country",
       name: "Pakistan",
@@ -46,7 +54,31 @@ export function HomePage({ locale: lang }: { locale: Locale }) {
       "Pakistani currency design",
       "Newspaper masthead calligraphy",
     ],
-    sameAs: ["https://tareekhepakistan.com/detail/2210"],
+    sameAs: [biographySourceUrl],
+  };
+
+  const archiveSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        name: getCopy("en").archiveName,
+        alternateName: getCopy("ur").archiveName,
+        url: homepageUrl,
+        inLanguage: ["en", "ur"],
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: copy.metadata.homeTitle,
+        inLanguage: lang,
+        isPartOf: { "@id": websiteId },
+        mainEntity: { "@id": personId },
+      },
+      personSchema,
+    ],
   };
 
   return (
@@ -162,6 +194,7 @@ export function HomePage({ locale: lang }: { locale: Locale }) {
               {copy.legacy.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              <p><a href={biographySourceUrl}>{copy.legacy.sourceLabel}</a></p>
             </div>
             <blockquote>{copy.legacy.quote}</blockquote>
           </div>
@@ -226,7 +259,7 @@ export function HomePage({ locale: lang }: { locale: Locale }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(personSchema).replaceAll("<", "\\u003c"),
+          __html: JSON.stringify(archiveSchema).replaceAll("<", "\\u003c"),
         }}
       />
     </>

@@ -36,7 +36,7 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "website",
-      siteName: copy.shortName,
+      siteName: copy.archiveName,
       locale: lang === "ur" ? "ur_PK" : "en_PK",
       alternateLocale: lang === "ur" ? ["en_PK"] : ["ur_PK"],
       title: copy.metadata.workTitle,

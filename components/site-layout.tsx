@@ -46,7 +46,7 @@ export function getHomeMetadata(lang: Locale): Metadata {
       type: "profile",
       locale: lang === "ur" ? "ur_PK" : "en_PK",
       alternateLocale: lang === "ur" ? ["en_PK"] : ["ur_PK"],
-      siteName: copy.shortName,
+      siteName: copy.archiveName,
       title: copy.metadata.homeTitle,
       description: copy.metadata.homeDescription,
       url: localizePath(lang, "/"),

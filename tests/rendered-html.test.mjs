@@ -35,8 +35,23 @@ test("public pages ship with static content, self-canonicals, and reciprocal tra
 
   const home = await output("index.html");
   assert.match(home, /Pakistani Nastaliq Calligrapher/);
-  assert.match(home, /"@type":"Person"/);
-  assert.match(home, /"@id":"https:\/\/abdulmajeeddehlvi\.netlify\.app\/#abdul-majeed-dehlvi"/);
+  assert.match(home, /Maintained by the family of Abdul Majeed/);
+  assert.match(home, /17 February 1994/);
+  assert.match(home, /href="https:\/\/tareekhepakistan\.com\/detail\/2210"/);
+
+  const personId = `${origin}/#abdul-majeed-dehlvi`;
+  for (const file of ["index.html", "ur.html"]) {
+    const html = await output(file);
+    const schema = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+    assert.ok(schema, file);
+    const [website, page, person] = JSON.parse(schema[1])["@graph"];
+    assert.equal(website["@type"], "WebSite");
+    assert.equal(website.name, "Abdul Majeed Dehlvi Family Archive");
+    assert.equal(page.mainEntity["@id"], personId);
+    assert.equal(person["@type"], "Person");
+    assert.equal(person["@id"], personId);
+    assert.equal(person.deathDate, "1994-02-17");
+  }
 });
 
 test("robots and sitemap list the live canonical pages and real artwork files", async () => {

@@ -1232,6 +1232,11 @@ h3 {
   line-height: 2.25;
 }
 
+.legacy__body a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .legacy blockquote {
   max-width: 720px;
   margin-top: 2.4rem;
@@ -1367,13 +1372,20 @@ h3 {
 .site-footer {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
   width: min(100%, var(--max-width));
   min-height: 10rem;
   margin: 0 auto;
   padding: 3rem var(--page-gutter) 2.2rem;
   background: var(--ink);
+}
+
+.site-footer__provenance {
+  color: var(--paper);
+  text-align: center;
 }
 
 .site-footer::before {

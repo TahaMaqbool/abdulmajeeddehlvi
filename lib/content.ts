@@ -37,6 +37,7 @@ type GalleryCopy = {
 export type SiteCopy = {
   siteName: string;
   shortName: string;
+  archiveName: string;
   role: string;
   navigation: NavigationCopy;
   hero: {
@@ -64,6 +65,7 @@ export type SiteCopy = {
     eyebrow: string;
     title: string;
     paragraphs: readonly string[];
+    sourceLabel: string;
     quote: string;
     artworkAlt: string;
     portraitAlt: string;
@@ -99,7 +101,8 @@ const copy = {
   en: {
     siteName: "Abdul Majeed Artist Khushnawees Dehlvi",
     shortName: "Abdul Majeed Dehlvi",
-    role: "Pakistani calligrapher and artist",
+    archiveName: "Abdul Majeed Dehlvi Family Archive",
+    role: "Pakistani Nastaliq calligrapher and artist",
     navigation: {
       home: "Home",
       work: "Work",
@@ -111,7 +114,7 @@ const copy = {
       eyebrow: "Pakistani calligrapher and artist",
       title: "Abdul Majeed Artist Khushnawees Dehlvi",
       description:
-        "A master of Urdu Nastaliq whose calligraphy became part of Pakistan's newspapers, national monuments and currency.",
+        "A Karachi-based master of Urdu Nastaliq (1925–1994) whose calligraphy appears in Daily Jang, at Mazar-e-Quaid and on Pakistani currency.",
       primaryAction: "Explore the artwork",
       secondaryAction: "Discover his legacy",
       imageAlt:
@@ -155,10 +158,12 @@ const copy = {
       eyebrow: "Life and practice",
       title: "A disciplined hand behind public memory.",
       paragraphs: [
+        "Abdul Majeed Dehlvi was born in Faizabad in 1925 and died in Karachi on 17 February 1994, according to Tareekh-e-Pakistan.",
         "Abdul Majeed Artist Khushnawees Dehlvi studied under the late calligraphist Yousuf Dehlvi and developed a Nastaliq calligraphy practice spanning fine art, publishing and official design.",
         "In 1954, he was elected life president of the Calligraphists' Union in Karachi. His work included titles for books and magazines, Urdu newspaper mastheads, government documents, monuments and currency.",
         "The collection preserved by his family brings together finished calligraphy with photographs from exhibitions, ceremonies and decades of public service to the art form.",
       ],
+      sourceLabel: "Tareekh-e-Pakistan’s biography and 1987 award record",
       quote: "His work was not merely displayed; it became part of everyday national life.",
       artworkAlt: "Original calligraphy by Abdul Majeed Artist Khushnawees Dehlvi",
       portraitAlt: "Abdul Majeed Dehlvi photographed during his professional life",
@@ -241,7 +246,7 @@ const copy = {
     metadata: {
       homeTitle: "Abdul Majeed Dehlvi | Pakistani Nastaliq Calligrapher",
       homeDescription:
-        "Discover Abdul Majeed Dehlvi, a Nastaliq calligraphist in Pakistan whose Urdu lettering appears in Daily Jang, Mazar-e-Quaid and Pakistani currency.",
+        "The family archive of Abdul Majeed Dehlvi (1925–1994), Karachi’s Nastaliq calligrapher behind the Daily Jang masthead and calligraphy at Mazar-e-Quaid.",
       workTitle: "Urdu Calligraphy & Archival Photographs",
       workDescription:
         "Browse original Urdu calligraphy and archival photographs from the family collection of Pakistani Nastaliq calligrapher Abdul Majeed Dehlvi.",
@@ -250,7 +255,8 @@ const copy = {
   ur: {
     siteName: "عبدالمجید آرٹسٹ خوش نویس دہلوی",
     shortName: "عبدالمجید دہلوی",
-    role: "پاکستانی خطاط اور مصور",
+    archiveName: "عبدالمجید دہلوی کا خاندانی ذخیرہ",
+    role: "پاکستانی نستعلیق خطاط اور مصور",
     navigation: {
       home: "سرورق",
       work: "فن پارے",
@@ -262,7 +268,7 @@ const copy = {
       eyebrow: "پاکستانی خطاط اور مصور",
       title: "عبدالمجید آرٹسٹ خوش نویس دہلوی",
       description:
-        "اردو نستعلیق کے استاد جن کی خطاطی پاکستان کے اخبارات، قومی یادگاروں اور کرنسی کا حصہ بنی۔",
+        "کراچی سے وابستہ اردو نستعلیق کے استاد (۱۹۲۵ء تا ۱۹۹۴ء) جن کی خطاطی روزنامہ جنگ، مزارِ قائد اور پاکستانی کرنسی پر دیکھی جا سکتی ہے۔",
       primaryAction: "فن پارے دیکھیے",
       secondaryAction: "حیات و خدمات جانیے",
       imageAlt: "پاکستانی خطاط عبدالمجید آرٹسٹ خوش نویس دہلوی کی تصویر",
@@ -305,10 +311,12 @@ const copy = {
       eyebrow: "حیات اور فنی سفر",
       title: "قومی یادداشت کے پس منظر میں ایک صاحبِ ریاضت قلم۔",
       paragraphs: [
+        "تاریخِ پاکستان کے مطابق عبدالمجید دہلوی ۱۹۲۵ء میں فیض آباد میں پیدا ہوئے اور ۱۷ فروری ۱۹۹۴ء کو کراچی میں وفات پائی۔",
         "عبدالمجید آرٹسٹ خوش نویس دہلوی نے خطاط یوسف دہلوی مرحوم سے فنِ خطاطی کی تربیت حاصل کی اور فنونِ لطیفہ، اشاعت اور سرکاری ڈیزائن تک پھیلی ہوئی فنی زندگی بسر کی۔",
         "سن ۱۹۵۴ء میں انہیں کراچی کی انجمنِ خطاطان کا تاحیات صدر منتخب کیا گیا۔ کتب و رسائل کے عنوانات، اردو اخبارات، سرکاری دستاویزات، قومی یادگاریں اور کرنسی ان کے وسیع کام میں شامل ہیں۔",
         "خاندان کے پاس محفوظ اس مجموعے میں اصل خطاطی کے ساتھ نمائشوں، تقاریب اور فنِ خطاطی کے لیے ان کی طویل خدمات کی تصاویر بھی شامل ہیں۔",
       ],
+      sourceLabel: "تاریخِ پاکستان میں سوانح اور ۱۹۸۷ء کے صدارتی اعزاز کا اندراج",
       quote: "ان کا فن صرف نمائشوں میں نہیں رہا؛ وہ قومی زندگی کے روزمرہ منظرنامے کا حصہ بن گیا۔",
       artworkAlt: "عبدالمجید آرٹسٹ خوش نویس دہلوی کا اصل خطاطی کا فن پارہ",
       portraitAlt: "عبدالمجید دہلوی اپنی پیشہ ورانہ زندگی کے دوران",
@@ -387,7 +395,7 @@ const copy = {
     metadata: {
       homeTitle: "عبدالمجید آرٹسٹ خوش نویس دہلوی | پاکستانی نستعلیق خطاط",
       homeDescription:
-        "پاکستانی خطاط عبدالمجید آرٹسٹ خوش نویس دہلوی کی حیات، خطاطی اور قومی خدمات جانیے، جن کا فن روزنامہ جنگ، مزارِ قائد اور پاکستانی کرنسی کا حصہ ہے۔",
+        "کراچی کے نستعلیق خطاط عبدالمجید دہلوی (۱۹۲۵ء تا ۱۹۹۴ء) کا خاندانی ذخیرہ۔ ان کی خطاطی روزنامہ جنگ کی لوح اور مزارِ قائد پر دیکھی جا سکتی ہے۔",
       workTitle: "خطاطی اور تصاویر",
       workDescription:
         "پاکستانی خطاط عبدالمجید دہلوی کی اصل خطاطی اور ان کی نمائشوں، اعزازات اور فنی زندگی کی تصاویر دیکھیے۔",
