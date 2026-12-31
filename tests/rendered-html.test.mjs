@@ -23,7 +23,7 @@ function linkUrl(html, attributes) {
 test("public pages ship with static content, self-canonicals, and reciprocal translations", async () => {
   for (const [path, file, language, direction, english, urdu] of pages) {
     const html = await output(file);
-    assert.ok(html.includes(`<html lang="${language}" dir="${direction}">`), path);
+    assert.ok(html.includes(`<html lang="${language}" dir="${direction}"`), path);
     assert.equal(linkUrl(html, 'rel="canonical"'), origin + path);
     assert.equal(linkUrl(html, 'rel="alternate" hrefLang="en"'), origin + english);
     assert.equal(linkUrl(html, 'rel="alternate" hrefLang="ur"'), origin + urdu);

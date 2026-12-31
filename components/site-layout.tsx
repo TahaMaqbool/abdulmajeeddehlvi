@@ -76,7 +76,7 @@ export function SiteLayout({ children, locale }: { children: ReactNode; locale: 
   const config = localeConfig[locale];
 
   return (
-    <html lang={config.htmlLang} dir={config.direction}>
+    <html lang={config.htmlLang} dir={config.direction} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
@@ -17,7 +18,7 @@ type UseArtworkViewerOptions = {
 };
 
 type ArtworkViewerHistoryState = {
-  artworkViewer: true;
+  artworkViewer: string;
   imageId: number;
 };
 
@@ -28,13 +29,14 @@ function isArtworkViewerHistoryState(
     typeof value === "object" &&
     value !== null &&
     "artworkViewer" in value &&
-    value.artworkViewer === true &&
+    typeof value.artworkViewer === "string" &&
     "imageId" in value &&
     typeof value.imageId === "number"
   );
 }
 
 export function useArtworkViewer({ items, locale }: UseArtworkViewerOptions) {
+  const viewerId = useId();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const savedScrollPosition = useRef(0);
   const pointerStartX = useRef<number | null>(null);
@@ -45,13 +47,18 @@ export function useArtworkViewer({ items, locale }: UseArtworkViewerOptions) {
   const activeItem =
     selectedIndex === null ? null : (items.at(selectedIndex) ?? null);
 
-  const updateViewerHistory = useCallback((item: MediaItem) => {
-    window.history.replaceState(
-      { artworkViewer: true, imageId: item.imageId },
-      "",
-      window.location.href,
-    );
-  }, []);
+  useEffect(() => {
+    const state: unknown = window.history.state;
+
+    if (
+      activeItem &&
+      isArtworkViewerHistoryState(state) &&
+      state.artworkViewer === viewerId &&
+      state.imageId !== activeItem.imageId
+    ) {
+      window.history.replaceState({ ...state, imageId: activeItem.imageId }, "");
+    }
+  }, [activeItem, viewerId]);
 
   const moveSelection = useCallback(
     (offset: -1 | 1) => {
@@ -60,18 +67,10 @@ export function useArtworkViewer({ items, locale }: UseArtworkViewerOptions) {
           return currentIndex;
         }
 
-        const nextIndex =
-          (currentIndex + offset + items.length) % items.length;
-        const nextItem = items.at(nextIndex);
-
-        if (nextItem) {
-          updateViewerHistory(nextItem);
-        }
-
-        return nextIndex;
+        return (currentIndex + offset + items.length) % items.length;
       });
     },
-    [items, updateViewerHistory],
+    [items.length],
   );
 
   const closeViewerImmediately = useCallback(() => {
@@ -79,13 +78,14 @@ export function useArtworkViewer({ items, locale }: UseArtworkViewerOptions) {
   }, []);
 
   const closeViewer = useCallback(() => {
-    if (isArtworkViewerHistoryState(window.history.state)) {
+    const state: unknown = window.history.state;
+    if (isArtworkViewerHistoryState(state) && state.artworkViewer === viewerId) {
       window.history.back();
       return;
     }
 
     closeViewerImmediately();
-  }, [closeViewerImmediately]);
+  }, [closeViewerImmediately, viewerId]);
 
   const openViewer = useCallback(
     (item: MediaItem) => {
@@ -104,18 +104,17 @@ export function useArtworkViewer({ items, locale }: UseArtworkViewerOptions) {
       savedScrollPosition.current = window.scrollY;
 
       window.history.pushState(
-        { artworkViewer: true, imageId: item.imageId },
+        { artworkViewer: viewerId, imageId: item.imageId },
         "",
-        window.location.href,
       );
       setSelectedIndex(itemIndex);
     },
-    [items],
+    [items, viewerId],
   );
 
   useEffect(() => {
     const handlePopState = (event: PopStateEvent) => {
-      if (!isArtworkViewerHistoryState(event.state)) {
+      if (!isArtworkViewerHistoryState(event.state) || event.state.artworkViewer !== viewerId) {
         closeViewerImmediately();
         return;
       }
@@ -128,7 +127,7 @@ export function useArtworkViewer({ items, locale }: UseArtworkViewerOptions) {
 
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
-  }, [closeViewerImmediately, items]);
+  }, [closeViewerImmediately, items, viewerId]);
 
   useEffect(() => {
     if (!isOpen) {
